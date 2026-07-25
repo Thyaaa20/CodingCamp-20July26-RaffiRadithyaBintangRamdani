@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense &amp; Budget Visualizer</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ───────────────────────── HEADER ───────────────────────── -->
+    <header class="app-header">
+      <div class="header-left">
+        <span class="logo">💸</span>
+        <h1 class="app-title">Expense &amp; Budget Visualizer</h1>
+      </div>
+      <button id="theme-toggle" class="btn-icon" aria-label="Toggle dark/light mode" title="Toggle theme">
+        <span id="theme-icon">🌙</span>
+      </button>
+    </header>
+
+    <main class="app-main">
+
+      <!-- ─────────────────── BALANCE &amp; BUDGET ROW ────────────────── -->
+      <section class="balance-section" aria-label="Balance overview">
+        <div class="balance-card" id="balance-card">
+          <p class="balance-label">Total Spending</p>
+          <p class="balance-amount" id="total-spending">$0.00</p>
+        </div>
+        <div class="budget-card">
+          <label class="budget-label" for="budget-input">Budget Limit</label>
+          <div class="budget-input-row">
+            <span class="currency-symbol">$</span>
+            <input
+              type="number"
+              id="budget-input"
+              class="budget-input"
+              placeholder="Set limit…"
+              min="0"
+              step="0.01"
+              aria-label="Budget limit"
+            />
+          </div>
+          <p class="budget-status" id="budget-status"></p>
+        </div>
+      </section>
+
+      <!-- ─────────────────── TWO-COLUMN LAYOUT ──────────────────── -->
+      <div class="content-grid">
+
+        <!-- LEFT: Form + Transaction List -->
+        <div class="left-col">
+
+          <!-- ADD TRANSACTION FORM -->
+          <section class="card form-section" aria-label="Add transaction">
+            <h2 class="section-title">Add Transaction</h2>
+            <form id="transaction-form" novalidate>
+              <div class="form-group">
+                <label for="item-name">Item Name</label>
+                <input
+                  type="text"
+                  id="item-name"
+                  class="form-input"
+                  placeholder="e.g. Lunch, Bus ticket…"
+                  autocomplete="off"
+                  aria-required="true"
+                />
+                <span class="error-msg" id="name-error" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="item-amount">Amount ($)</label>
+                <input
+                  type="number"
+                  id="item-amount"
+                  class="form-input"
+                  placeholder="0.00"
+                  min="0.01"
+                  step="0.01"
+                  aria-required="true"
+                />
+                <span class="error-msg" id="amount-error" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="item-category">Category</label>
+                <select id="item-category" class="form-input" aria-required="true">
+                  <option value="">— Select category —</option>
+                  <option value="Food">🍔 Food</option>
+                  <option value="Transport">🚌 Transport</option>
+                  <option value="Fun">🎉 Fun</option>
+                </select>
+                <span class="error-msg" id="category-error" role="alert"></span>
+              </div>
+
+              <button type="submit" class="btn-primary">+ Add Transaction</button>
+            </form>
+          </section>
+
+          <!-- TRANSACTION LIST -->
+          <section class="card list-section" aria-label="Transaction list">
+            <div class="list-header">
+              <h2 class="section-title">Transactions</h2>
+              <button id="sort-btn" class="btn-secondary" title="Sort by amount">
+                Sort by Amount ↕
+              </button>
+            </div>
+            <ul id="transaction-list" class="transaction-list" aria-live="polite">
+              <!-- items rendered by JS -->
+            </ul>
+            <p id="empty-state" class="empty-state">No transactions yet. Add one above!</p>
+          </section>
+
+        </div><!-- /left-col -->
+
+        <!-- RIGHT: Chart -->
+        <div class="right-col">
+          <section class="card chart-section" aria-label="Spending chart">
+            <h2 class="section-title">Spending by Category</h2>
+            <div class="chart-wrapper">
+              <canvas id="pie-chart" width="280" height="280" aria-label="Pie chart of spending by category" role="img"></canvas>
+            </div>
+            <ul class="chart-legend" id="chart-legend" aria-label="Chart legend"></ul>
+            <p id="chart-empty" class="empty-state">No data to display yet.</p>
+          </section>
+        </div><!-- /right-col -->
+
+      </div><!-- /content-grid -->
+
+    </main>
+
+    <footer class="app-footer">
+      <p>Data stored locally in your browser — no server needed.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
